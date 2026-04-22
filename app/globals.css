@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-blue: #1E3A8A;
+  --brand-yellow: #FACC15;
+  --brand-red: #DC2626;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-slate-800 font-sans antialiased;
+  font-feature-settings: 'ss01', 'cv01';
+}
+
+/* Reusable components */
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3 font-semibold transition-all duration-200 will-change-transform;
+  }
+  .btn-primary {
+    @apply btn bg-brand-red text-white shadow-soft hover:bg-brand-redDark hover:-translate-y-0.5;
+  }
+  .btn-secondary {
+    @apply btn bg-brand-yellow text-brand-blueDark hover:bg-brand-yellowDark hover:-translate-y-0.5;
+  }
+  .btn-outline {
+    @apply btn border-2 border-white/80 text-white hover:bg-white hover:text-brand-blue;
+  }
+  .btn-ghost {
+    @apply btn border-2 border-brand-blue/20 text-brand-blue hover:bg-brand-blue hover:text-white;
+  }
+
+  .section {
+    @apply py-20 md:py-28;
+  }
+  .eyebrow {
+    @apply inline-block text-xs font-bold uppercase tracking-[0.2em] text-brand-red;
+  }
+  .h-display {
+    @apply font-display font-extrabold tracking-tight text-brand-blueDark;
+  }
+  .card {
+    @apply rounded-3xl bg-white shadow-soft ring-1 ring-slate-100;
+  }
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #c7d2fe; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #1E3A8A; }
+
+/* Image fade-in */
+img { content-visibility: auto; }
